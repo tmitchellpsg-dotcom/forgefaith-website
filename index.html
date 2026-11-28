@@ -79,6 +79,30 @@
   margin-bottom: 3rem;
 }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 5rem; }
+.luke-banner {
+  background: var(--dark-3);
+  border-bottom: 1px solid var(--gold-border);
+  padding: 1.35rem 5vw;
+}
+.luke-banner-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.25rem 2rem; flex-wrap: wrap;
+}
+.luke-banner-kicker {
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 0.3rem;
+}
+.luke-banner-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  color: var(--text); line-height: 1.15;
+}
+.luke-banner-text {
+  color: var(--text-muted); font-size: 0.95rem;
+  margin-top: 0.35rem; max-width: 40rem; line-height: 1.6;
+}
+.luke-banner .btn-primary { flex-shrink: 0; }
 .hero-scroll {
   position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -255,6 +279,17 @@
   <div class="hero-bg"></div>
   <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
 </section>
+
+<aside class="luke-banner">
+  <div class="luke-banner-inner">
+    <div>
+      <p class="luke-banner-kicker">Free family challenge</p>
+      <p class="luke-banner-title">Read Luke in December</p>
+      <p class="luke-banner-text">One chapter a day with your family, December 1 through Christmas Eve. No sign-up.</p>
+    </div>
+    <a href="/luke" class="btn-primary">Read together</a>
+  </div>
+</aside>
 
 <!-- ── PILLARS BELOW HERO ── -->
 <div class="pillars-strip">
@@ -486,6 +521,7 @@ onAuthStateChanged(auth, function (user) { loadPeek(user); });
       <div class="footer-col">
         <h6>Community</h6>
         <ul>
+          <li><a href="/luke">Read Luke in December</a></li>
           <li><a href="pages/prayer-wall.html">Prayer Wall</a></li>
           <li><a href="pages/community.html">Nation</a></li>
         </ul>
