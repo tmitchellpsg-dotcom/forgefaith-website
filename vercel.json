@@ -9,5 +9,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/thanksgiving",
+      "destination": "/luke",
+      "permanent": true
+    },
+    {
+      "source": "/thanksgiving/",
+      "destination": "/luke",
+      "permanent": true
+    },
+    {
+      "source": "/thanksgiving/:path*",
+      "destination": "/luke",
+      "permanent": true
+    }
   ]
 }
