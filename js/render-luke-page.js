@@ -56,7 +56,7 @@ function renderDay(day) {
     '        <p><span class="label">Family challenge</span>' + esc(day.family_challenge) + '</p>',
     '      </div>',
     '      <div class="callout">',
-    '        <p><span class="label">Kids\' question</span>' + esc(day.kids_question) + '</p>',
+    '        <p><span class="label">Talk About It</span>' + esc(day.talk_question) + '</p>',
     '      </div>',
     '    </article>'
   ].join('\n');
@@ -76,7 +76,7 @@ function renderPage(data) {
   }
   data.days.forEach(function (day, index) {
     if (day.day !== index + 1) throw new Error('Day numbers must be 1 through 24 in order');
-    ['date', 'chapter', 'title', 'what_happens', 'key_verse', 'reference', 'note', 'christmas_tie_in', 'family_challenge', 'kids_question'].forEach(function (key) {
+    ['date', 'chapter', 'title', 'what_happens', 'key_verse', 'reference', 'note', 'christmas_tie_in', 'family_challenge', 'talk_question'].forEach(function (key) {
       if (!day[key] || !String(day[key]).trim()) throw new Error('Day ' + day.day + ' is missing ' + key);
     });
   });

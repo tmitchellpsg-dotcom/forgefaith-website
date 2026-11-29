@@ -60,10 +60,13 @@ test('the public page is the verbatim reading and stays free of a signup wall', 
   assert.equal(readings.days.length, 24);
   readings.days.forEach(function (day) {
     assert.equal(html.split('id="day-' + day.day + '"').length, 2);
-    ['chapter', 'title', 'what_happens', 'key_verse', 'reference', 'note', 'christmas_tie_in', 'family_challenge', 'kids_question', 'date'].forEach(function (key) {
+    ['chapter', 'title', 'what_happens', 'key_verse', 'reference', 'note', 'christmas_tie_in', 'family_challenge', 'talk_question', 'date'].forEach(function (key) {
       includesText(day[key]);
     });
   });
+
+  assert.equal((html.match(/Talk About It/g) || []).length, 24);
+  assert.equal((html.match(/kids_question|Kids' question/g) || []).length, 0);
 
   assert.equal((html.match(/<input type="checkbox"/g) || []).length, 24);
   assert.equal((html.match(/type="email"/g) || []).length, 0);
