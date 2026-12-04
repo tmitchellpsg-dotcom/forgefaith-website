@@ -175,7 +175,7 @@
       <div class="footer-col"><h6>Pages</h6><ul><li><a href="../index.html">Home</a></li><li><a href="prayer-wall.html">Prayer Wall</a></li><li><a href="podcast.html">Podcast</a></li><li><a href="merch.html">Merch</a></li></ul></div>
       <div class="footer-col"><h6>App</h6><ul><li><a href="https://apps.apple.com/us/app/id6781935591" target="_blank" rel="noopener">Download</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><p>© 2026 Forge Faith LLC.</p><p class="footer-verse">"As iron sharpens iron" — Prov 27:17</p><p class="footer-legal">Scripture quotations in the devotions are taken from the (NASB&reg;) New American Standard Bible&reg;, Copyright &copy; 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org" target="_blank" rel="noopener">www.lockman.org</a></p></div>
+    <div class="footer-bottom"><p>© 2026 Forge Faith LLC.</p><p class="footer-verse">"As iron sharpens iron" — Prov 27:17</p><p class="footer-legal"><span class="footer-legal-line">Scripture quotations in the devotions are taken from the (NASB&reg;) New American Standard Bible&reg;, Copyright &copy; 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org" target="_blank" rel="noopener">www.lockman.org</a></span><span class="footer-legal-line">The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain.</span></p></div>
   </div>
 </footer>
 
@@ -265,6 +265,14 @@ function esc(v) {
     .split('<').join('&lt;')
     .split('>').join('&gt;')
     .split('"').join('&quot;');
+}
+
+function verseRefHtml(d) {
+  if (window.ffVerseRefText) {
+    const parts = window.ffTodayParts ? window.ffTodayParts() : null;
+    return window.ffVerseRefText(d, parts && parts.year);
+  }
+  return esc(d.verse_reference);
 }
 
 function injectGateStyles() {
@@ -437,7 +445,7 @@ function renderGrid() {
         (d.theme ? '<p class="dev-theme">' + esc(d.theme) + '</p>' : '') +
         '<h3>' + esc(d.title || 'Untitled') + '</h3>' +
         (d.verse_text ? '<p class="dev-verse-full">&ldquo;' + esc(d.verse_text) + '&rdquo;</p>' : '') +
-        (d.verse_reference ? '<p class="dev-verse-ref">&mdash; ' + esc(d.verse_reference) + ' (NASB)</p>' : '') +
+        (d.verse_reference ? '<p class="dev-verse-ref">&mdash; ' + verseRefHtml(d) + '</p>' : '') +
         '<div class="dev-footer">' +
           '<span class="lock-pill">&#128274; Full devotion in the app</span>' +
           (d.audio_url ? '<span class="audio-badge">&#127911; Audio</span>' : '') +

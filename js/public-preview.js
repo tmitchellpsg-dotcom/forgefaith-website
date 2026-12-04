@@ -26,9 +26,11 @@
   }
 
   // Title and scripture only, plus the published flag the public site requires.
+  // Translation and the devotion date ride along when the devotion has them,
+  // so the public page can label NASB vs BSB without the written devotion.
   // Body, audio, images, challenge, and prayer are intentionally omitted.
   function payload(d) {
-    return {
+    var row = {
       month: d.month,
       day_number: d.day_number,
       title: d.title || '',
@@ -36,6 +38,11 @@
       verse_text: d.verse_text || '',
       is_complete: true
     };
+    var translation = d && d.translation != null ? String(d.translation).trim() : '';
+    if (translation) row.translation = translation;
+    if (d && d.year != null && String(d.year).trim() !== '') row.year = d.year;
+    if (d && d.unlock_date) row.unlock_date = d.unlock_date;
+    return row;
   }
 
   function idsToRemove(existingIds, publishable) {

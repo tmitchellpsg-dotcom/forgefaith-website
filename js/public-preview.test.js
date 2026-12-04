@@ -49,6 +49,24 @@ test('mirror payload is title and verse plus is_complete, never the protected fi
   assert.equal(Object.prototype.hasOwnProperty.call(row, 'prayer'), false);
 });
 
+test('translation and the devotion date are copied when the devotion has them', function () {
+  const row = api.payload(doc({
+    translation: ' BSB ',
+    year: 2027,
+    unlock_date: '2027-01-03'
+  }));
+  assert.equal(row.translation, 'BSB');
+  assert.equal(row.year, 2027);
+  assert.equal(row.unlock_date, '2027-01-03');
+  assert.equal(Object.prototype.hasOwnProperty.call(row, 'devotion_body'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(row, 'prayer'), false);
+
+  const blank = api.payload(doc({ translation: '   ' }));
+  assert.equal(Object.prototype.hasOwnProperty.call(blank, 'translation'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(blank, 'year'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(blank, 'unlock_date'), false);
+});
+
 test('unpublished and stale mirror ids are removed, published ids stay', function () {
   const plan = api.plan([
     doc({ id: 'keep' }),
