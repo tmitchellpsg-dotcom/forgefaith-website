@@ -101,6 +101,107 @@ test('explicit is_complete false hides a row even if it was copied to the public
   assert.equal(picked.devotion, null);
 });
 
+test('a 2026 devotion is tagged NASB and a 2027 devotion is tagged BSB', function () {
+  const nov = api.todayParts(NOV_24_CHICAGO);
+  const before = api.todayBlockHtml(row({
+    day_number: 31,
+    month: 'December',
+    year: 2026,
+    title: 'Last of the Year',
+    verse_reference: 'Psalm 90:12',
+    verse_text: 'So teach us to number our days.'
+  }), { monthName: 'December', day: 31, year: 2026 });
+  assert.match(before, /Psalm 90:12 \(NASB\)/);
+  assert.doesNotMatch(before, /BSB/);
+
+  const after = api.todayBlockHtml(row({
+    day_number: 1,
+    month: 'January',
+    year: 2027,
+    title: 'First of the Year',
+    verse_reference: 'John 1:1',
+    verse_text: 'In the beginning was the Word.'
+  }), { monthName: 'January', day: 1, year: 2027 });
+  assert.match(after, /John 1:1 \(BSB\)/);
+  assert.doesNotMatch(after, /NASB/);
+
+  assert.equal(api.translationLabel(row({
+    month: 'December', day_number: 31, unlock_date: '2026-12-31'
+  }), 2027), 'NASB');
+  assert.equal(api.translationLabel(row({
+    month: 'January', day_number: 1, unlock_date: '2027-01-01'
+  }), 2026), 'BSB');
+  assert.equal(api.devotionIsoDate(row({ month: 'January', day_number: 3 }), 2027), '2027-01-03');
+  assert.equal(api.devotionIsoDate(row({ month: 'November', day_number: 24 }), nov.year), '2026-11-24');
+});
+
+test('an explicit translation field wins over the devotion date', function () {
+  const labeled = api.verseRefText(row({
+    month: 'December',
+    year: 2026,
+    day_number: 4,
+    verse_reference: 'Romans 8:28',
+    translation: 'BSB'
+  }), 2026);
+  assert.equal(labeled, 'Romans 8:28 (BSB)');
+
+  const kept = api.verseRefText(row({
+    month: 'January',
+    year: 2027,
+    day_number: 2,
+    verse_reference: 'Romans 8:28',
+    translation: '(NASB)'
+  }), 2027);
+  assert.equal(kept, 'Romans 8:28 (NASB)');
+
+  assert.equal(api.translationLabel(row({
+    month: 'March', year: 2027, translation: 'Berean Standard Bible'
+  }), 2027), 'BSB');
+});
+
+test('a reference that already names NASB or BSB is not tagged twice', function () {
+  const nasb = api.verseRefText(row({
+    month: 'November',
+    day_number: 19,
+    verse_reference: 'Genesis 50:20 (NASB)',
+    verse_text: 'As for you, you meant evil against me.'
+  }), 2026);
+  assert.equal(nasb, 'Genesis 50:20 (NASB)');
+  assert.equal((nasb.match(/\(NASB\)/g) || []).length, 1);
+
+  const bsb = api.verseRefText(row({
+    month: 'January',
+    year: 2027,
+    day_number: 8,
+    verse_reference: 'John 1:1 (bsb)'
+  }), 2027);
+  assert.equal(bsb, 'John 1:1 (bsb)');
+  assert.doesNotMatch(bsb, /\(BSB\)/);
+
+  const block = api.todayBlockHtml(row({
+    day_number: 19,
+    month: 'November',
+    title: 'Take the Rock Out of Your Boot',
+    verse_reference: 'Genesis 50:20 (NASB)',
+    verse_text: 'As for you, you meant evil against me.'
+  }), { monthName: 'November', day: 19, year: 2026 });
+  assert.equal((block.match(/\(NASB\)/g) || []).length, 1);
+});
+
+test('a Chicago timestamp on the cutover dates the devotion, and a missing date stays NASB', function () {
+  // Noon Chicago on 1 Jan 2027 is 18:00 UTC. 05:30 UTC that morning is still 31 Dec in Chicago.
+  const noon = { seconds: Date.parse('2027-01-01T18:00:00.000Z') / 1000 };
+  const nye = { seconds: Date.parse('2027-01-01T05:30:00.000Z') / 1000 };
+  assert.equal(api.translationLabel(row({ unlock_date: noon, month: 'December', year: 2026 }), 2026), 'BSB');
+  assert.equal(api.translationLabel(row({ unlock_date: nye, month: 'January', year: 2027 }), 2027), 'NASB');
+  // A date-only string is the calendar date as written.
+  assert.equal(api.translationLabel(row({ unlock_date: '2026-12-31', month: 'January', year: 2027 }), 2027), 'NASB');
+  assert.equal(api.translationLabel({ title: 'No date', verse_reference: 'Psalm 23:1' }, null), 'NASB');
+  assert.equal(api.verseRefText(row({
+    verse_reference: 'John 3:16 <script>'
+  }), 2026), 'John 3:16 &lt;script&gt; (NASB)');
+});
+
 test('preview HTML is today\'s teaser and does not include another month', function () {
   const today = api.todayParts(NOV_24_CHICAGO);
   const devotion = row({
@@ -123,7 +224,7 @@ test('preview HTML is today\'s teaser and does not include another month', funct
   assert.doesNotMatch(home, /Lord, help me/);
   assert.match(block, /Today/);
   assert.match(block, /November Twenty Four/);
-  assert.match(block, /Proverbs 27:17/);
+  assert.match(block, /Proverbs 27:17 \(NASB\)/);
   assert.doesNotMatch(block, /A long written devotion/);
   assert.doesNotMatch(block, /Emmanuel/);
 });
