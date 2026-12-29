@@ -125,6 +125,7 @@ function renderPage(data) {
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/pages/devotions.html">Devotions</a></li>
+    <li><a href="/bible">Bible</a></li>
     <li><a href="/pages/prayer-wall.html">Prayer Wall</a></li>
     <li><a href="/pages/podcast.html">Podcast</a></li>
     <li><a href="/pages/merch.html">Merch</a></li>
@@ -139,6 +140,7 @@ function renderPage(data) {
 <div class="mobile-menu" id="mobileMenu">
   <a href="/">Home</a>
   <a href="/pages/devotions.html">Devotions</a>
+  <a href="/bible">Bible</a>
   <a href="/pages/prayer-wall.html">Prayer Wall</a>
   <a href="/pages/podcast.html">Podcast</a>
   <a href="/pages/merch.html">Merch</a>
