@@ -1,4 +1,5 @@
 {
+  "buildCommand": "node scripts/build-bible.js",
   "headers": [
     {
       "source": "/.well-known/apple-app-site-association",
@@ -24,6 +25,16 @@
     {
       "source": "/thanksgiving/:path*",
       "destination": "/luke",
+      "permanent": true
+    },
+    {
+      "source": "/bible/psalm",
+      "destination": "/bible/psalms",
+      "permanent": true
+    },
+    {
+      "source": "/bible/psalm/:chapter",
+      "destination": "/bible/psalms/:chapter",
       "permanent": true
     }
   ]

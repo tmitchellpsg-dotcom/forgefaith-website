@@ -1,0 +1,8 @@
+{
+  "name": "forgefaith-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-bible.js",
+    "test": "node --test js/*.test.js"
+  }
+}
