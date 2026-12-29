@@ -37,6 +37,16 @@
       "source": "/bible/psalm/:chapter",
       "destination": "/bible/psalms/:chapter",
       "permanent": true
+    },
+    {
+      "source": "/podcast",
+      "destination": "/pages/podcast.html",
+      "permanent": true
+    },
+    {
+      "source": "/podcast/",
+      "destination": "/pages/podcast.html",
+      "permanent": true
     }
   ]
 }
