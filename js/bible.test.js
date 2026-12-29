@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { build } = require('../scripts/build-bible');
-const { slugify, displayName } = require('../scripts/bible-books');
+const { slugify, displayName, rangeLabel, rangePath } = require('../scripts/bible-books');
 
 const root = path.join(__dirname, '..');
 const OFFER = 'Read your first full day free, no payment needed. Then try Forge Faith free for 7 days.';
@@ -15,6 +15,9 @@ test('book slugs and display names', function () {
   assert.equal(slugify('Song of Solomon'), 'song-of-solomon');
   assert.equal(slugify('Psalm'), 'psalms');
   assert.equal(displayName('Psalm'), 'Psalms');
+  assert.equal(rangeLabel('John', 3, 16, 21), 'John 3:16-21');
+  assert.equal(rangeLabel('Psalms', 23, 1, 6), 'Psalms 23:1-6');
+  assert.equal(rangePath('John', 3, 16, 21), '/bible/john/3?from=16&to=21');
 });
 
 test('build writes picker, chapter pages, audio, CTA, and SEO', function () {
@@ -22,6 +25,8 @@ test('build writes picker, chapter pages, audio, CTA, and SEO', function () {
 
   const index = fs.readFileSync(path.join(root, 'bible/index.html'), 'utf8');
   assert.match(index, /Read the Bible/);
+  assert.match(index, /id="bibleClear"/);
+  assert.match(index, /Beginning verse/);
   assert.match(index, /href="\/bible\/john"/);
   assert.match(index, /href="\/bible\/psalms"/);
   assert.match(index, new RegExp(OFFER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -34,6 +39,8 @@ test('build writes picker, chapter pages, audio, CTA, and SEO', function () {
 
   const john3 = fs.readFileSync(path.join(root, 'bible/john/3/index.html'), 'utf8');
   assert.match(john3, /<title>John 3 \(BSB\) \| Forge Faith<\/title>/);
+  assert.match(john3, /id="bibleHeading"/);
+  assert.match(john3, /data-bible-clear/);
   assert.match(john3, /For God so loved the world/);
   assert.match(john3, /firebasestorage\.googleapis\.com/);
   assert.match(john3, /data-bible-play/);
@@ -48,6 +55,12 @@ test('build writes picker, chapter pages, audio, CTA, and SEO', function () {
 
   const psalm23 = fs.readFileSync(path.join(root, 'bible/psalms/23/index.html'), 'utf8');
   assert.match(psalm23, /<title>Psalms 23 \(BSB\) \| Forge Faith<\/title>/);
+  assert.match(psalm23, /data-verses="1,2,3,4,5,6"/);
+
+  const books = JSON.parse(fs.readFileSync(path.join(root, 'bible/books.json'), 'utf8'));
+  const johnBook = books.books.find(function (book) { return book.slug === 'john'; });
+  assert.deepEqual(johnBook.chapters[2].slice(0, 3), [1, 2, 3]);
+  assert.equal(johnBook.chapters[2][johnBook.chapters[2].length - 1], 36);
 
   const chapterCount = [];
   function walk(dir) {

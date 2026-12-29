@@ -113,6 +113,43 @@ function creditHtml() {
   return `<p class="bible-credit">${escapeHtml(CREDIT)} <a href="https://berean.bible" target="_blank" rel="noopener">https://berean.bible</a></p>`;
 }
 
+function pickerHtml() {
+  return `<section class="bible-picker" id="biblePicker" aria-label="Bible passage picker">
+  <div class="bible-picker-grid">
+    <label>Book
+      <select id="bibleBook">
+        <option value="">Select book</option>
+      </select>
+    </label>
+    <label>Chapter
+      <select id="bibleChapter" disabled>
+        <option value="">Select chapter</option>
+      </select>
+    </label>
+    <label>Beginning verse
+      <select id="bibleFrom" disabled>
+        <option value="">Whole chapter</option>
+      </select>
+    </label>
+    <label>Ending verse
+      <select id="bibleTo" disabled>
+        <option value="">Whole chapter</option>
+      </select>
+    </label>
+  </div>
+  <div class="bible-picker-actions">
+    <button class="btn-primary" type="button" id="bibleRead">Read</button>
+    <button class="bible-clear" type="button" id="bibleClear">Clear</button>
+  </div>
+</section>`;
+}
+
+function chapterVerseNumbers(verses) {
+  return verses
+    .filter(function (verse) { return !verse.omitted && verse.text; })
+    .map(function (verse) { return verse.verse; });
+}
+
 function pageShell(opts) {
   const canonical = SITE + opts.path;
   const bodyClass = opts.bodyClass || 'bible';
@@ -220,7 +257,8 @@ function buildIndex(books) {
   const main = `<main class="bible-main">
   <p class="bible-kicker">Berean Standard Bible</p>
   <h1>Read the Bible</h1>
-  <p class="bible-lead">A free public-domain Bible with chapter audio. Pick a book, then a chapter. No account needed.</p>
+  <p class="bible-lead">A free public-domain Bible with chapter audio. Choose a book, then a chapter, then an optional verse range. No account needed.</p>
+  ${pickerHtml()}
   <div class="bible-continue" id="bibleContinue">
     <div>
       <span>Continue reading</span>
@@ -256,6 +294,7 @@ function buildBookPage(book) {
   <p class="bible-kicker"><a href="/bible">Bible</a> · ${book.testament === 'OT' ? 'Old Testament' : 'New Testament'}</p>
   <h1>${escapeHtml(name)}</h1>
   <p class="bible-lead">Choose a chapter. Each chapter includes the BSB text and Bob Souer audio.</p>
+  ${pickerHtml()}
   <div class="bible-chapter-grid">${chapters.join('')}</div>
   ${ctaHtml()}
   ${creditHtml()}
@@ -265,6 +304,7 @@ function buildBookPage(book) {
     title: name + ' (BSB) | Forge Faith',
     description: 'Read ' + name + ' in the Berean Standard Bible, with chapter audio. Free from Forge Faith.',
     path: bookPath(book.name),
+    bodyAttrs: ` data-book="${escapeHtml(name)}" data-slug="${slugify(book.name)}"`,
     main: main
   }));
 }
@@ -278,14 +318,16 @@ function buildChapterPage(books, bookIndex, chapterData, audioUrl) {
   const description = name + ' ' + chapter + ' in the Berean Standard Bible. ' + snippet;
   const pathName = chapterPath(book.name, chapter);
 
+  const verseNumbers = chapterVerseNumbers(chapterData.verses);
   const main = `<main class="bible-main">
   <div class="bible-toolbar">
     ${neighborLink(neighbors.prev, 'Prev')}
     <p class="bible-crumb"><a href="/bible">Bible</a> · <a href="${bookPath(book.name)}">${escapeHtml(name)}</a></p>
     ${neighborLink(neighbors.next, 'Next')}
   </div>
+  ${pickerHtml()}
   <p class="bible-kicker">Berean Standard Bible</p>
-  <h1>${escapeHtml(name)} ${chapter}</h1>
+  <h1 id="bibleHeading">${escapeHtml(name)} ${chapter}</h1>
   <div class="bible-toolbar">
     <button class="bible-listen" type="button" data-bible-play aria-pressed="false">Listen</button>
   </div>
@@ -294,7 +336,7 @@ function buildChapterPage(books, bookIndex, chapterData, audioUrl) {
       <span class="bible-player-time" id="bibleTime">0:00 / 0:00</span>
       <input id="bibleSeek" type="range" min="0" max="1000" value="0" aria-label="Seek chapter audio">
     </div>
-    <p class="bible-player-note">Bob Souer narration of this chapter.</p>
+    <p class="bible-player-note">Bob Souer narration of this chapter. A verse range still plays the chapter audio.</p>
   </div>
   <audio id="bibleAudio" preload="none" playsinline src="${escapeHtml(audioUrl)}"></audio>
   <div class="bible-verses">
@@ -306,6 +348,7 @@ function buildChapterPage(books, bookIndex, chapterData, audioUrl) {
 <div class="bible-dock">
   ${neighborLink(neighbors.prev, 'Prev')}
   <button class="bible-listen" type="button" data-bible-play aria-pressed="false">Listen</button>
+  <button class="bible-clear" type="button" data-bible-clear>Clear</button>
   ${neighborLink(neighbors.next, 'Next')}
 </div>`;
 
@@ -314,7 +357,7 @@ function buildChapterPage(books, bookIndex, chapterData, audioUrl) {
     description: description,
     path: pathName,
     bodyClass: 'bible bible-chapter',
-    bodyAttrs: ` data-book="${escapeHtml(name)}" data-slug="${slugify(book.name)}" data-chapter="${chapter}"`,
+    bodyAttrs: ` data-book="${escapeHtml(name)}" data-slug="${slugify(book.name)}" data-chapter="${chapter}" data-verses="${verseNumbers.join(',')}"`,
     main: main
   }));
 }
@@ -354,6 +397,19 @@ function build() {
   fs.mkdirSync(bibleDir, { recursive: true });
 
   buildIndex(bsb.books);
+  writeFile(path.join(bibleDir, 'books.json'), JSON.stringify({
+    books: bsb.books.map(function (book) {
+      return {
+        name: displayName(book.name),
+        slug: slugify(book.name),
+        testament: book.testament,
+        chapter_count: book.chapter_count,
+        chapters: book.chapters.map(function (chapterData) {
+          return chapterVerseNumbers(chapterData.verses);
+        })
+      };
+    })
+  }));
 
   let chapters = 0;
   bsb.books.forEach(function (book, bookIndex) {
