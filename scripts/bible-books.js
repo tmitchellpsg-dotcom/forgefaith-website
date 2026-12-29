@@ -32,11 +32,30 @@ function bookPath(bookName) {
   return '/bible/' + slugify(bookName);
 }
 
+function rangePath(bookName, chapter, fromVerse, toVerse) {
+  var pathName = chapterPath(bookName, chapter);
+  if (!fromVerse && !toVerse) return pathName;
+  var start = fromVerse || 1;
+  var end = toVerse || start;
+  return pathName + '?from=' + start + '&to=' + end;
+}
+
+function rangeLabel(bookName, chapter, fromVerse, toVerse) {
+  var name = displayName(bookName);
+  if (!fromVerse && !toVerse) return name + ' ' + chapter;
+  var start = Number(fromVerse);
+  var end = Number(toVerse || fromVerse);
+  if (start === end) return name + ' ' + chapter + ':' + start;
+  return name + ' ' + chapter + ':' + start + '-' + end;
+}
+
 module.exports = {
   DISPLAY_NAMES,
   SLUG_ALIASES,
   displayName,
   slugify,
   chapterPath,
-  bookPath
+  bookPath,
+  rangePath,
+  rangeLabel
 };
