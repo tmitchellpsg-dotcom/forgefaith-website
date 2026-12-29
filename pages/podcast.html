@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Podcast — Forge Faith</title>
-<meta name="description" content="Forge Faith Podcast and video — real conversations for real men. Watch Tim Mitchell's testimony: My Heart Attack, Heaven & the Moment Fear Turned into Faith.">
+<meta name="description" content="Forge Faith Podcast and video — real conversations for real men. Latest episode: New Year's Eve: God Is Doing a New Thing, from Isaiah 43:18-19.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
@@ -21,10 +21,13 @@
 .featured-info h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.75rem; line-height: 1.25; }
 .featured-info p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; }
 .ep-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.78rem; color: var(--text-dim); }
+.ep-watch { margin-top: 1.1rem; }
+.ep-watch a { color: var(--gold); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.ep-watch a:hover { color: var(--gold-light); }
 
-/* episode grid (for future videos) */
+/* episode grid */
 .episodes-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 1.5rem; margin-top: 1rem;
 }
 .episode-card {
@@ -43,6 +46,23 @@
 .episode-info { padding: 1.5rem; }
 .episode-info h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
 .episode-info p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; }
+.episode-info .ep-meta { margin-top: 0.85rem; }
+.episode-info .ep-watch { margin-top: 0.9rem; }
+
+/* app store CTA */
+.podcast-cta {
+  max-width: 900px; margin: 4rem auto 0;
+  padding: 1.5rem 1.6rem;
+  background: linear-gradient(135deg, var(--dark-3) 0%, rgba(201,168,76,0.08) 100%);
+  border: 1px solid var(--gold-border); border-radius: 8px;
+}
+.podcast-cta h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.podcast-cta p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.1rem; }
+.podcast-cta .btn-primary { text-align: center; }
+@media (max-width: 600px) {
+  .podcast-cta { padding: 1.25rem; }
+  .podcast-cta .btn-primary { display: block; width: 100%; }
+}
 
 /* subscribe strip */
 .subscribe-strip {
@@ -118,41 +138,40 @@
 <section style="padding-top:0;">
 <div class="container">
 
-<!-- FEATURED: TESTIMONY -->
+<!-- FEATURED: LATEST EPISODE -->
 <div class="featured">
 <div class="featured-video">
-<iframe src="https://www.youtube-nocookie.com/embed/pby00aL_Axk?rel=0" title="My Heart Attack, Heaven &amp; the Moment Fear Turned into Faith | My Testimony" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/smBnNXbu280" title="New Year's Eve: God Is Doing a New Thing" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="featured-info">
-<p class="ep-number">Forge Faith Testimonies</p>
-<h2>My Heart Attack, Heaven &amp; the Moment Fear Turned into Faith</h2>
-<p>Tim Mitchell, founder of Forge Faith, tells the story behind it all — his heart attack, what he saw of Heaven, and the moment fear gave way to faith.</p>
-<div class="ep-meta"><span>🎥 September 2026</span><span>⏱ 31 min</span></div>
+<p class="ep-number">Latest Episode</p>
+<h2>New Year's Eve: God Is Doing a New Thing</h2>
+<p>Tim closes out 2026 with Isaiah 43:18-19, reminding men to thank God for the past without getting stuck in it. He shares a few laughs about glory days and forgotten gym memberships, and offers encouragement for whatever wilderness you're walking into in 2027. The episode ends with a simple challenge to take to God before midnight on New Year's Eve.</p>
+<div class="ep-meta"><span>📅 December 29, 2026</span><span>📖 Isaiah 43:18-19</span><span>⏱ 11:39</span></div>
+<p class="ep-watch"><a href="https://youtu.be/smBnNXbu280" target="_blank" rel="noopener">Watch on YouTube</a></p>
 </div>
 </div>
 
 <!-- MORE EPISODES — add YouTube embeds here -->
 <div id="episodesSection">
 <p class="section-label">More Episodes</p>
-<h2 class="section-title" style="margin-bottom:2rem;">Coming Soon</h2>
+<h2 class="section-title" style="margin-bottom:2rem;">Previous videos</h2>
 <div class="episodes-grid" id="episodesGrid">
 <div class="episode-card">
 <div class="episode-thumb">
-<div class="episode-placeholder">
-<div class="play-icon">▶</div>
-<p>New episodes on the way</p>
-</div>
+<iframe src="https://www.youtube-nocookie.com/embed/pby00aL_Axk?rel=0" title="My Heart Attack, Heaven &amp; the Moment Fear Turned into Faith | My Testimony" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="episode-info">
-<p class="ep-number">Stay tuned</p>
-<h3>More conversations dropping soon</h3>
-<p>Subscribe on YouTube so you don't miss the next one.</p>
+<p class="ep-number">Forge Faith Testimonies</p>
+<h3>My Heart Attack, Heaven &amp; the Moment Fear Turned into Faith</h3>
+<p>Tim Mitchell, founder of Forge Faith, tells the story behind it all — his heart attack, what he saw of Heaven, and the moment fear gave way to faith.</p>
+<div class="ep-meta"><span>🎥 September 2026</span><span>⏱ 31 min</span></div>
 </div>
 </div>
 <!-- TO ADD AN EPISODE: copy this block, replace YOUTUBE_ID with the ID from the YouTube URL (the part after v=)
 <div class="episode-card">
 <div class="episode-thumb">
-<iframe src="https://www.youtube-nocookie.com/embed/YOUTUBE_ID?rel=0" title="Episode title" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/YOUTUBE_ID" title="Episode title" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 <div class="episode-info">
 <p class="ep-number">Episode 01</p>
@@ -163,6 +182,13 @@
 -->
 </div>
 </div>
+
+<aside class="podcast-cta">
+<p class="section-label">Forge Faith App</p>
+<h2>Daily devotion for men of purpose</h2>
+<p>Read your first full day free, no payment needed. Then try Forge Faith free for 7 days.</p>
+<a class="btn-primary" href="https://apps.apple.com/us/app/forge-faith-mens-devotional/id6781935591" target="_blank" rel="noopener">Get it on the App Store</a>
+</aside>
 
 <!-- HOST -->
 <div class="host-section" style="margin-top:5rem;">
