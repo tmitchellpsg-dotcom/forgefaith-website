@@ -59,4 +59,10 @@ test('build writes picker, chapter pages, audio, CTA, and SEO', function () {
   }
   walk(path.join(root, 'bible'));
   assert.equal(chapterCount.length, 1189);
+
+  const terms = fs.readFileSync(path.join(root, 'pages/terms.html'), 'utf8');
+  assert.doesNotMatch(terms, /KJV|King James/i);
+  assert.match(terms, /Berean Standard Bible, BSB/);
+  assert.match(terms, /Need Encouragement feature is from the Holy Bible, Berean Standard Bible/);
+  assert.match(terms, /NASB/);
 });
