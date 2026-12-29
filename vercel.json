@@ -1,5 +1,6 @@
 {
   "buildCommand": "node scripts/build-bible.js",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/.well-known/apple-app-site-association",
